@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient as createAdminClient } from "@supabase/supabase-js";
 import { z } from "zod";
-import { env } from "@/lib/env";
 
 const webhookSchema = z.object({
   institution_id: z.string().uuid(),
@@ -41,11 +40,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid webhook payload." }, { status: 400 });
   }
 
-  if (!env.SUPABASE_SERVICE_ROLE_KEY) {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (!supabaseUrl || !serviceRoleKey) {
     return NextResponse.json({ error: "Missing SUPABASE_SERVICE_ROLE_KEY." }, { status: 500 });
   }
 
-  const supabase = createAdminClient(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY) as unknown as AdminSupabaseClient;
+  const supabase = createAdminClient(supabaseUrl, serviceRoleKey) as unknown as AdminSupabaseClient;
   const nowIso = new Date().toISOString();
 
   const { institution_id, status, provider_ref } = parsed.data;

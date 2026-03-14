@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
 
@@ -34,7 +35,9 @@ export function AddressQR({ address }: AddressQRProps) {
   return (
     <div className="flex flex-col items-center rounded-lg border border-border bg-primary-900 p-4">
       <div className="rounded-md bg-white p-2">
-        {qrDataUrl ? <img alt="Wallet Address QR" className="h-[220px] w-[220px]" src={qrDataUrl} /> : null}
+        {qrDataUrl ? (
+          <Image alt="Wallet Address QR" className="h-[220px] w-[220px]" height={220} src={qrDataUrl} unoptimized width={220} />
+        ) : null}
       </div>
       <p className="mt-3 max-w-[260px] break-all text-center text-xs text-muted">{address}</p>
     </div>

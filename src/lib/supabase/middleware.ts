@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@/lib/types/db";
 
 export async function refreshSession(request: NextRequest) {
-  let response = NextResponse.next({ request });
+  const response = NextResponse.next({ request });
 
   const supabase = createServerClient<Database, "public", Database["public"]>(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

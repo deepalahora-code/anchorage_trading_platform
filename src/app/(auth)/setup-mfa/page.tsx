@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -136,7 +137,7 @@ export default function SetupMfaPage() {
 
         {qrCode ? (
           <div className="mx-auto w-fit rounded-lg border border-border bg-white p-2">
-            <img alt="MFA QR Code" className="h-[180px] w-[180px]" src={qrCode} />
+            <Image alt="MFA QR Code" className="h-[180px] w-[180px]" height={180} src={qrCode} unoptimized width={180} />
           </div>
         ) : null}
 
